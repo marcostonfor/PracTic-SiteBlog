@@ -2,7 +2,7 @@ import { CreateElement } from "../../core/createElement.ts";
 import { Tag } from "../../core/helpers/helperTipos.ts";
 
 
-export class EspecialTags {
+class _EspecialTags {
     private _breakLine: Tag | CreateElement<keyof HTMLElementTagNameMap>;
     private _horizontalRule: Tag | CreateElement<keyof HTMLElementTagNameMap>;
 /*     private _dividerY: Tag;

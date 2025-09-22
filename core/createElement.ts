@@ -1,4 +1,9 @@
-import { Contenido, ContenidoParam, Tag } from "./helpers/helperTipos.ts";
+import { HtmlTagConstructors } from "./helpers/tag_map.ts";
+import {
+    Contenido,
+    ContenidoParam,
+    Tag,
+} from "./helpers/helperTipos.ts";
 
 export class CreateElement<K extends keyof HTMLElementTagNameMap> {
     private _element: HTMLElementTagNameMap[K];
@@ -6,7 +11,11 @@ export class CreateElement<K extends keyof HTMLElementTagNameMap> {
     private _atributs: Record<string, string>;
     private _content: ContenidoParam;
 
-    constructor(tipo: K, atributs: Record<string, string>, content: ContenidoParam) {
+    constructor(
+        tipo: K,
+        atributs: Record<string, string>,
+        content: ContenidoParam,
+    ) {
         this._tipo = tipo;
         this._atributs = atributs;
         this._content = content;
@@ -14,8 +23,6 @@ export class CreateElement<K extends keyof HTMLElementTagNameMap> {
     }
 
     public elements(): Tag | CreateElement<keyof HTMLElementTagNameMap> | Node {
-
-
         for (const [clave, valor] of Object.entries(this._atributs)) {
             this._element.setAttribute(clave, valor);
         }
@@ -40,10 +47,32 @@ export class CreateElement<K extends keyof HTMLElementTagNameMap> {
             }
             return item;
         }
+        const instanceSelf = this._element;
+        class Insertar {
+            
+            protected app: CreateElement<"div"> | Tag;
+            constructor() {
+                
+                this.app = new CreateElement("div", {}, []);
+            }
 
-        const instanceSelf = (!this._element) ? this._element : this._element;
+            public mapping(E: CreateElement<any>) {
+                let e: CreateElement<any> = E;
 
-        return document.body.appendChild(instanceSelf);
+                const tags = Object.entries(HtmlTagConstructors).map(([tag, Ctor], i) => `${i}: ${tag} es ${Ctor.name}`);
+
+                for(let i = 1; i <= tags.length; i++){
+                   const li: ContenidoParam = new CreateElement("li", {}, []);
+                    const strong: CreateElement<"strong"> = new CreateElement("strong", {}, [tags[i]]);
+                    this.ul = new CreateElement("ul", {}, [li]);
+                }
+
+            }
+        }
+
+
+
+        return instanceSelf;
     }
 
     public getElement() {
@@ -62,7 +91,7 @@ export class CreateElement<K extends keyof HTMLElementTagNameMap> {
         return this._content;
     }
 
-    public setElement(element: HTMLElementTagNameMap[K]){
+    public setElement(element: HTMLElementTagNameMap[K]) {
         this._element = element;
     }
 

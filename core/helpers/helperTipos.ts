@@ -1,3 +1,8 @@
+// deno-lint-ignore-file no-explicit-any
+import { Components } from "../components.ts";
+
+
+
 type Contenido =
   | Node
   | string
@@ -23,4 +28,20 @@ type Heading =
 
 type Haches = Heading | Heading[];
 
-export type { Contenido, ContenidoParam, Tag };
+type Containers<T extends keyof HTMLElementTagNameMap = keyof HTMLElementTagNameMap> =
+  | keyof HTMLElementTagNameMap[T]
+  | HTMLElement
+  | Node
+  | (() => keyof HTMLElementTagNameMap | HTMLElement | Node);
+
+/* type ContainersHelper =
+  | ContenidoParam
+  | boolean;
+ */
+type ContainersUse<C extends Node = Node> = Containers<any> | ((c: C) => Containers<any>
+);
+
+type Constructor<T extends Components<any> = Components<any>> = new (...args: any[]) => T | undefined;
+
+
+export type { Contenido, ContenidoParam, Tag, Haches, Containers, ContainersUse, Constructor };

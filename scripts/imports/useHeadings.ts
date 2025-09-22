@@ -1,8 +1,9 @@
 import { H1, H2, H3, H4, H5, H6 } from '../components/headings.ts';
+import { br } from "../components/especialTags.ts";
 
 
 export function haches1(){
-    const h1: H1 = new H1("Soy el H1!¡Estoy en el header del body");
+    const h1: H1 = new H1(["Soy el hache 1!¡", br, "Estoy en el header, arriba."]);
     return (h1.build() as Node);
 }
 

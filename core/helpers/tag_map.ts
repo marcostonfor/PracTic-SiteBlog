@@ -1,0 +1,140 @@
+type HTMLElementConstructor = abstract new (...args: unknown[]) => HTMLElement;
+
+
+
+
+export const HtmlTagConstructors = {
+  // Document structure
+  html: HTMLHtmlElement,
+  head: HTMLHeadElement,
+  title: HTMLTitleElement,
+  base: HTMLBaseElement,
+  link: HTMLLinkElement,
+  meta: HTMLMetaElement,
+  style: HTMLStyleElement,
+  body: HTMLBodyElement,
+
+  // Sections
+  article: HTMLElement,
+  section: HTMLElement,
+  nav: HTMLElement,
+  aside: HTMLElement,
+  header: HTMLElement,
+  footer: HTMLElement,
+  main: HTMLElement,
+  address: HTMLElement,
+
+  // Text content
+  h1: HTMLHeadingElement,
+  h2: HTMLHeadingElement,
+  h3: HTMLHeadingElement,
+  h4: HTMLHeadingElement,
+  h5: HTMLHeadingElement,
+  h6: HTMLHeadingElement,
+  p: HTMLParagraphElement,
+  hr: HTMLHRElement,
+  pre: HTMLPreElement,
+  blockquote: HTMLQuoteElement,
+  ol: HTMLOListElement,
+  ul: HTMLUListElement,
+  li: HTMLLIElement,
+  dl: HTMLDListElement,
+  dt: HTMLElement,
+  dd: HTMLElement,
+  figure: HTMLElement,
+  figcaption: HTMLElement,
+  div: HTMLDivElement,
+
+  // Inline text semantics
+  a: HTMLAnchorElement,
+  em: HTMLElement,
+  strong: HTMLElement,
+  small: HTMLElement,
+  s: HTMLElement,
+  cite: HTMLElement,
+  q: HTMLQuoteElement,
+  dfn: HTMLElement,
+  abbr: HTMLElement,
+  data: HTMLDataElement,
+  time: HTMLTimeElement,
+  code: HTMLElement,
+  var: HTMLElement,
+  samp: HTMLElement,
+  kbd: HTMLElement,
+  sub: HTMLElement,
+  sup: HTMLElement,
+  i: HTMLElement,
+  b: HTMLElement,
+  u: HTMLElement,
+  mark: HTMLElement,
+  rt: HTMLElement,
+  rp: HTMLElement,
+  bdi: HTMLElement,
+  bdo: HTMLElement,
+  span: HTMLSpanElement,
+  br: HTMLBRElement,
+  wbr: HTMLElement,
+
+  // Edits
+  ins: HTMLModElement,
+  del: HTMLModElement,
+
+  // Embedded content
+  picture: HTMLPictureElement,
+  source: HTMLSourceElement,
+  img: HTMLImageElement,
+  iframe: HTMLIFrameElement,
+  embed: HTMLEmbedElement,
+  object: HTMLObjectElement,
+  video: HTMLVideoElement,
+  audio: HTMLAudioElement,
+  track: HTMLTrackElement,
+  map: HTMLMapElement,
+  area: HTMLAreaElement,
+
+  // Scripting
+  script: HTMLScriptElement,
+  noscript: HTMLElement,
+  template: HTMLTemplateElement,
+  slot: HTMLSlotElement,
+  canvas: HTMLCanvasElement,
+
+  // Demarcating edits already covered (ins, del)
+  // Table content
+  table: HTMLTableElement,
+  caption: HTMLTableCaptionElement,
+  colgroup: HTMLTableColElement,
+  col: HTMLTableColElement,
+  thead: HTMLTableSectionElement,
+  tbody: HTMLTableSectionElement,
+  tfoot: HTMLTableSectionElement,
+  tr: HTMLTableRowElement,
+  td: HTMLTableCellElement,
+  th: HTMLTableCellElement,
+
+  // Forms
+  form: HTMLFormElement,
+  label: HTMLLabelElement,
+  input: HTMLInputElement,
+  button: HTMLButtonElement,
+  select: HTMLSelectElement,
+  datalist: HTMLDataListElement,
+  optgroup: HTMLOptGroupElement,
+  option: HTMLOptionElement,
+  textarea: HTMLTextAreaElement,
+  output: HTMLOutputElement,
+  progress: HTMLProgressElement,
+  meter: HTMLMeterElement,
+  fieldset: HTMLFieldSetElement,
+  legend: HTMLLegendElement,
+
+  // Interactive
+  details: HTMLDetailsElement,
+  summary: HTMLElement,
+  dialog: HTMLDialogElement,
+  menu: HTMLMenuElement,
+  hgroup: HTMLElement,
+  ruby: HTMLElement,
+  search: HTMLElement
+} satisfies Record<keyof HTMLElementTagNameMap, HTMLElementConstructor>;
+
